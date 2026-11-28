@@ -1,0 +1,138 @@
+/* Nusantara Stats — original design. System fonts only, no external files. */
+
+:root {
+  --paper: #faf6ee;
+  --ink: #1d2b22;
+  --green: #0b3d2e;
+  --green-soft: #e3efe6;
+  --amber: #d98a1f;
+  --amber-soft: #fdf0d5;
+  --red: #b3372a;
+  --line: #d8cfbc;
+  --muted: #5c6b60;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--green);
+  line-height: 1.2;
+}
+
+h1 { font-size: 2rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.3rem; margin: 1.8rem 0 0.6rem; }
+
+.topbar {
+  background: var(--green);
+  color: #fff;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand { display: flex; align-items: center; gap: 0.7rem; font-family: Georgia, serif; font-size: 1.45rem; font-weight: bold; }
+.brand small { display: block; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.75rem; font-weight: normal; opacity: 0.85; letter-spacing: 0.08em; text-transform: uppercase; }
+.mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.3rem; height: 2.3rem; border-radius: 50%;
+  background: var(--amber); color: var(--green);
+  font-size: 1.4rem;
+}
+
+.topbar nav { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+.topbar nav a {
+  color: #dcebe0; text-decoration: none; padding: 0.35rem 0.7rem;
+  border-radius: 999px; font-size: 0.92rem;
+}
+.topbar nav a:hover { background: rgba(255,255,255,0.16); color: #fff; }
+
+.controls {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--amber-soft);
+  border-bottom: 2px solid var(--amber);
+  padding: 0.7rem 1.2rem;
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center;
+}
+.ctl { font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+.ctl.grow { flex: 1 1 16rem; }
+.controls select, .controls input {
+  font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--line);
+  border-radius: 6px; background: #fff; color: var(--ink);
+}
+.controls input { flex: 1; min-width: 10rem; }
+.count { font-size: 0.9rem; color: var(--muted); }
+
+main { max-width: 1020px; margin: 0 auto; padding: 0 1.2rem 2rem; }
+section { padding: 2.2rem 0 1rem; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+.lede { font-size: 1.08rem; max-width: 62ch; }
+.hint, .note { color: var(--muted); }
+.empty { font-weight: 600; color: var(--red); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem; margin: 1.2rem 0;
+}
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-top: 4px solid var(--amber); border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+.card h2 { font-size: 1rem; margin: 0 0 0.4rem; font-family: -apple-system, "Segoe UI", sans-serif; color: var(--muted); font-weight: 600; }
+.card .value { font-family: Georgia, serif; font-size: 1.9rem; font-weight: bold; color: var(--green); margin: 0; }
+.card .unit { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.card .blurb { margin: 0.5rem 0 0; font-size: 0.92rem; }
+.card .flag { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--red); font-weight: 600; }
+
+.figures { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1rem 0; }
+.figures p { margin: 0; }
+.figures strong { display: block; font-family: Georgia, serif; font-size: 1.7rem; color: var(--green); }
+.figures span { color: var(--muted); font-size: 0.95rem; }
+.figures.big strong { font-size: 2.6rem; }
+
+.chart-block { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem 0.6rem; margin: 1.2rem 0; }
+.chart-block h2 { margin-top: 0; }
+.chart { display: block; width: 100%; height: auto; }
+.source { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { padding: 0.6rem 0.8rem; text-align: right; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+thead th {
+  background: var(--green); color: #fff; cursor: pointer;
+  font-size: 0.92rem; white-space: nowrap; user-select: none;
+}
+thead th:hover { background: #0e4d3a; }
+tbody tr:hover { background: var(--green-soft); }
+tbody tr:last-child td { border-bottom: none; }
+td.missing { color: #b9b2a0; }
+
+footer {
+  background: var(--green); color: #dcebe0;
+  padding: 1.6rem 1.2rem 2rem; font-size: 0.92rem;
+}
+footer p { max-width: 1020px; margin: 0.4rem auto; }
+footer strong { color: #fff; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.6rem; }
+  .brand { font-size: 1.25rem; }
+  .card .value { font-size: 1.6rem; }
+  .figures strong { font-size: 1.4rem; }
+  .controls { position: static; }
+}

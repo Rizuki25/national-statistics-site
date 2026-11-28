@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nusantara Stats — Indonesia in Numbers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="mark">N</span><span class="brand-text">Nusantara Stats<small>Indonesia in numbers</small></span></div>
+  <nav aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#population">Population</a>
+    <a href="#economy">Economy</a>
+    <a href="#health">Health</a>
+    <a href="#education">Education</a>
+    <a href="#work">Work</a>
+    <a href="#data">Data table</a>
+  </nav>
+</header>
+
+<div class="controls">
+  <label class="ctl">Year
+    <select id="yearSelect" aria-label="Select year">
+      <option value="2019">2019</option>
+      <option value="2020">2020</option>
+      <option value="2021">2021</option>
+      <option value="2022">2022</option>
+      <option value="2023">2023</option>
+      <option value="2024" selected>2024</option>
+    </select>
+  </label>
+  <label class="ctl grow">Search indicators
+    <input id="searchBox" type="search" placeholder="Try population, inflation, literacy…" aria-label="Search indicators">
+  </label>
+  <span id="searchCount" class="count" aria-live="polite"></span>
+</div>
+
+<main>
+
+<section id="overview">
+  <h1>Indonesia at a glance</h1>
+  <p class="lede">Key national figures for <strong id="overviewYear">2024</strong>, drawn from the World Bank. Pick a year above and every figure and chart on this page follows it.</p>
+  <div class="cards">
+    <article class="card" data-indicator="population"><h2>Total population</h2><p class="value" id="val-population">—</p><p class="unit">people</p></article>
+    <article class="card" data-indicator="gdp"><h2>GDP, current US$</h2><p class="value" id="val-gdp">—</p><p class="unit">current US$</p></article>
+    <article class="card" data-indicator="gdpPerCapita"><h2>GDP per capita</h2><p class="value" id="val-gdpPerCapita">—</p><p class="unit">current US$</p></article>
+    <article class="card" data-indicator="lifeExpectancy"><h2>Life expectancy</h2><p class="value" id="val-lifeExpectancy">—</p><p class="unit">years</p></article>
+    <article class="card" data-indicator="unemployment"><h2>Unemployment</h2><p class="value" id="val-unemployment">—</p><p class="unit">% of labour force</p></article>
+    <article class="card" data-indicator="inflation"><h2>Inflation</h2><p class="value" id="val-inflation">—</p><p class="unit">annual %</p></article>
+  </div>
+  <div class="chart-block">
+    <h2>Population growth, 2015–2024</h2>
+    <svg id="chart-population-overview" class="chart" viewBox="0 0 640 300" role="img" aria-label="Line chart of total population 2015 to 2024"></svg>
+    <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+  </div>
+  <h2>All indicators</h2>
+  <p class="hint">Use the search box above to filter this list. Values shown are for the selected year.</p>
+  <div id="explorer" class="cards"></div>
+  <p id="noMatch" class="empty" hidden>No indicators match your search.</p>
+  <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+</section>
+
+<section id="population">
+  <h1>Population</h1>
+  <p class="lede">Indonesia is the world&rsquo;s fourth most populous country. Its population passed 283 million in 2024 and keeps growing by roughly two million people a year.</p>
+  <div class="figures">
+    <p><strong id="fig-population">—</strong><span>people in <span class="fig-year">2024</span></span></p>
+    <p><strong id="fig-density">—</strong><span>people per sq. km in <span class="fig-year">2024</span></span></p>
+  </div>
+  <div class="chart-block">
+    <h2>Total population, 2015–2024</h2>
+    <svg id="chart-population" class="chart" viewBox="0 0 640 300" role="img" aria-label="Line chart of total population 2015 to 2024"></svg>
+    <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+  </div>
+  <div class="chart-block">
+    <h2>Population density, 2019–2024</h2>
+    <svg id="chart-density" class="chart" viewBox="0 0 640 300" role="img" aria-label="Bar chart of population density 2019 to 2024"></svg>
+    <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+  </div>
+</section>
+
+<section id="economy">
+  <h1>Economy</h1>
+  <p class="lede">Indonesia&rsquo;s economy passed US$1.39 trillion in 2024. Growth dipped in the pandemic year 2020, then recovered, and GDP per person reached US$4,925.44 in 2024.</p>
+  <div class="figures">
+    <p><strong id="fig-gdp">—</strong><span>GDP, current US$, in <span class="fig-year">2024</span></span></p>
+    <p><strong id="fig-gdppc">—</strong><span>GDP per capita in <span class="fig-year">2024</span></span></p>
+    <p><strong id="fig-inflation">—</strong><span>inflation in <span class="fig-year">2024</span></span></p>
+  </div>
+  <div class="chart-block">
+    <h2>GDP, current US$, 2015–2024</h2>
+    <svg id="chart-gdp" class="chart" viewBox="0 0 640 300" role="img" aria-label="Line chart of GDP 2015 to 2024"></svg>
+    <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+  </div>
+  <div class="chart-block">
+    <h2>GDP per capita, 2019–2024</h2>
+    <svg id="chart-gdppc" class="chart" viewBox="0 0 640 300" role="img" aria-label="Bar chart of GDP per capita 2019 to 2024"></svg>
+    <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+  </div>
+  <div class="chart-block">
+    <h2>Inflation, consumer prices, 2019–2024</h2>
+    <svg id="chart-inflation" class="chart" viewBox="0 0 640 300" role="img" aria-label="Bar chart of inflation 2019 to 2024"></svg>
+    <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+  </div>
+</section>
+
+<section id="health">
+  <h1>Health</h1>
+  <p class="lede">Life expectancy fell sharply during the pandemic, from 70.35 years in 2019 to 67.45 in 2021, then recovered to 71.29 years in 2024. Infant mortality has fallen every year on record here.</p>
+  <div class="figures">
+    <p><strong id="fig-life">—</strong><span>years of life expectancy in <span class="fig-year">2024</span></span></p>
+    <p><strong id="fig-infant">—</strong><span>infant deaths per 1,000 live births in <span class="fig-year">2024</span></span></p>
+  </div>
+  <div class="chart-block">
+    <h2>Life expectancy at birth, 2019–2024</h2>
+    <svg id="chart-life" class="chart" viewBox="0 0 640 300" role="img" aria-label="Line chart of life expectancy 2019 to 2024"></svg>
+    <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+  </div>
+  <div class="chart-block">
+    <h2>Infant mortality rate, 2019–2024</h2>
+    <svg id="chart-infant" class="chart" viewBox="0 0 640 300" role="img" aria-label="Bar chart of infant mortality 2019 to 2024"></svg>
+    <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+  </div>
+</section>
+
+<section id="education">
+  <h1>Education</h1>
+  <p class="lede">Almost every adult in Indonesia can read and write. The latest figure the World Bank publishes for adult literacy is from 2020.</p>
+  <div class="figures big">
+    <p><strong id="fig-literacy">—</strong><span>adult literacy, % of people ages 15 and above — latest available value, <strong>2020</strong></span></p>
+  </div>
+  <p class="note">Newer literacy values are not published by the World Bank for Indonesia, so this page shows the latest available year clearly instead of guessing.</p>
+  <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+</section>
+
+<section id="work">
+  <h1>Work</h1>
+  <p class="lede">Unemployment spiked to 4.26% of the labour force in 2020, then eased every year after, reaching 3.30% in 2024 — the lowest in this six-year window.</p>
+  <div class="figures">
+    <p><strong id="fig-unemployment">—</strong><span>unemployed, % of labour force, in <span class="fig-year">2024</span></span></p>
+  </div>
+  <div class="chart-block">
+    <h2>Unemployment, total, 2019–2024</h2>
+    <svg id="chart-unemployment" class="chart" viewBox="0 0 640 300" role="img" aria-label="Line chart of unemployment 2019 to 2024"></svg>
+    <p class="source">Source: World Bank, accessed 28 Nov 2026</p>
+  </div>
+</section>
+
+<section id="data">
+  <h1>Data table</h1>
+  <p class="lede">Every indicator on this site, side by side. Click any column heading to sort the table by that column.</p>
+  <div class="table-wrap">
+    <table id="dataTable">
+      <thead><tr id="tableHead"></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+  <p class="source">Source: World Bank, accessed 28 Nov 2026. Adult literacy has a published value for 2020 only; other years are shown as —.</p>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Nusantara Stats</strong> — Indonesia in numbers. All figures from the World Bank, accessed 28 Nov 2026. This site works fully offline: every page, chart and figure is stored in its own files and nothing is fetched from the internet.</p>
+  <p>Built for the make.fun bounty “Make the best national statistics site”. Original design, original text, real data.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
