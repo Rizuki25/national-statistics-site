@@ -8,7 +8,7 @@ let sortDir = 1;
 
 const $ = (id) => document.getElementById(id);
 const GREEN = "#0b3d2e";
-const AMBER = "#d98a1f";
+const AMBER = "#e8890c";
 const RED = "#b3372a";
 const GRID = "#e2d9c4";
 
@@ -48,6 +48,15 @@ function indById(id) {
 /* ---------- key figures ---------- */
 function renderFigures() {
   $("overviewYear").textContent = selectedYear;
+  const heroYear = $("hero-year");
+  if (heroYear) heroYear.textContent = selectedYear;
+  const setHero = (id, indId) => {
+    const el = $(id);
+    if (el) el.textContent = shortValue(indById(indId), selectedYear);
+  };
+  setHero("hero-population", "population");
+  setHero("hero-gdp", "gdp");
+  setHero("hero-gdppc", "gdpPerCapita");
   document.querySelectorAll(".fig-year").forEach((el) => {
     el.textContent = selectedYear;
   });
@@ -138,7 +147,9 @@ function drawLine(svg, ind, years) {
     s += '<text x="' + (L - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="#5c6b60">' + axisCompact(v) + "</text>";
   }
   const pts = years.map((yr, i) => x(i).toFixed(1) + "," + y(ind.values[yr]).toFixed(1)).join(" ");
-  s += '<polyline points="' + pts + '" fill="none" stroke="' + GREEN + '" stroke-width="3" stroke-linejoin="round"/>';
+  const baseY = y(min).toFixed(1);
+  s += '<polygon points="' + x(0).toFixed(1) + "," + baseY + " " + pts + " " + x(years.length - 1).toFixed(1) + "," + baseY + '" fill="' + AMBER + '" fill-opacity="0.14"/>';
+  s += '<polyline points="' + pts + '" fill="none" stroke="' + AMBER + '" stroke-width="4" stroke-linejoin="round"/>';
   years.forEach((yr, i) => {
     const isSel = yr === selectedYear;
     s += '<circle cx="' + x(i) + '" cy="' + y(ind.values[yr]) + '" r="' + (isSel ? 6 : 3.5) + '" fill="' + (isSel ? RED : GREEN) + '"/>';
