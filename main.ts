@@ -22,6 +22,15 @@ import { buildDossier } from './vendor/makefun-frontend.ts';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Nusantara Stats entry: the site in app/ is Indonesia's national statistics
+// (population, GDP, health, education and work, 2015-2024, World Bank figures),
+// and the screenshots in screenshots/ are real renders of that site.
+const requiredSiteFiles = [join(here, 'app', 'index.html'), join(here, 'app', 'data.js')];
+for (const file of requiredSiteFiles) {
+  if (!existsSync(file)) throw new Error(`missing required site file: ${file}`);
+}
+console.log(`Nusantara Stats: handing in app/ and screenshots/ to ${out}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
